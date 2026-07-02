@@ -1,0 +1,31 @@
+<div class="list-row">
+  <h1>Newsletters</h1>
+  <%= link_to "+ New newsletter", new_newsletter_path, class: "btn btn-primary" %>
+</div>
+
+<% if @newsletters.any? %>
+  <% @newsletters.each do |newsletter| %>
+    <div class="card list-row">
+      <div>
+        <strong><%= link_to newsletter.title, newsletter %></strong><br>
+        <span class="muted">Created <%= newsletter.created_at.strftime("%b %-d, %Y %H:%M") %></span>
+      </div>
+      <div class="row-actions">
+        <% if newsletter.published? %>
+          <span class="badge badge-published">Published</span>
+        <% else %>
+          <span class="badge badge-draft">Draft</span>
+        <% end %>
+        <%= button_to "Delete",
+                      delete_newsletter_path(newsletter),
+                      method: :delete,
+                      class: "btn btn-danger btn-sm",
+                      form: { data: { turbo_confirm: "Delete “#{newsletter.title}”? This removes its campaigns and recipient records too." } } %>
+      </div>
+    </div>
+  <% end %>
+<% else %>
+  <div class="card">
+    <p class="muted">No newsletters yet. Create one to get started.</p>
+  </div>
+<% end %>

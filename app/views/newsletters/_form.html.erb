@@ -1,0 +1,35 @@
+<%= form_with model: newsletter do |f| %>
+  <% if newsletter.errors.any? %>
+    <div class="errors">
+      <strong><%= pluralize(newsletter.errors.count, "error") %> stopped this newsletter from being saved:</strong>
+      <ul>
+        <% newsletter.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :title %>
+    <%= f.text_field :title %>
+  </div>
+
+  <div class="field">
+    <%= f.label :content %>
+    <%= f.text_area :content %>
+  </div>
+
+  <div class="field">
+    <%= f.label :url, "Link URL (optional)" %>
+    <%= f.text_field :url %>
+  </div>
+
+  <div class="field">
+    <%= f.label :image_url, "Image URL (optional)" %>
+    <%= f.text_field :image_url %>
+  </div>
+
+  <%= f.submit "Create newsletter", class: "btn btn-primary" %>
+  <%= link_to "Cancel", newsletters_path, class: "btn btn-secondary" %>
+<% end %>

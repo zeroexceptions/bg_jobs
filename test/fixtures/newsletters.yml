@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: First Newsletter
+  content: Hello from the first newsletter.
+  url: https://example.com/1
+  image_url: https://example.com/1.png
+
+two:
+  title: Second Newsletter
+  content: Hello from the second newsletter.
+  url: https://example.com/2
+  image_url: https://example.com/2.png

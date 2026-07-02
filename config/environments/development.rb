@@ -41,6 +41,25 @@ Rails.application.configure do
 
   config.action_mailer.perform_caching = false
 
+    # config/environments/development.rb (or production.rb)
+  config.action_mailer.raise_delivery_errors = true  # Change to true for debugging
+  config.action_mailer.perform_caching = false
+
+  # Gmail SMTP Settings
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.smtp_settings = {
+    address:              'smtp.gmail.com',
+    port:                 587,
+    domain:               'gmail.com',  # Your domain or gmail.com
+    user_name:            ENV['GMAIL_USERNAME'],  # Your Gmail address
+    password:             ENV['GMAIL_APP_PASSWORD'],  # App password, NOT your regular password
+    authentication:       'plain',
+    enable_starttls_auto: true,
+    openssl_verify_mode:  'none'  # Sometimes needed for development
+  }
+
+  config.action_mailer.default_url_options = { host: ENV['BASE_URL'] }
+  Rails.application.routes.default_url_options[:host] = ENV['BASE_URL']
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
 
@@ -77,15 +96,15 @@ Rails.application.configure do
     config.active_job.queue_adapter = :async
   
     # Auto-start jobs when server starts (development only)
-    config.after_initialize do
-      if defined?(Rails::Server)
-        puts "🚀 Starting background jobs scheduler..."
+    # config.after_initialize do
+    #   if defined?(Rails::Server)
+    #     puts "🚀 Starting background jobs scheduler..."
         
-        Thread.new do
-          sleep 3  # Wait 3 seconds for Rails to fully start
-          JobScheduler.perform_later
-          puts "✅ Background jobs scheduler started! They'll run every minute."
-        end
-      end
-    end
+    #     Thread.new do
+    #       sleep 3  # Wait 3 seconds for Rails to fully start
+    #       JobScheduler.perform_later
+    #       puts "✅ Background jobs scheduler started! They'll run every minute."
+    #     end
+    #   end
+    # end
 end

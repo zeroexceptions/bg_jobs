@@ -1,0 +1,15 @@
+# Recurring jobs for sidekiq-cron.
+# Loaded on Sidekiq server boot by config/initializers/sidekiq.rb.
+#
+# `cron` uses standard cron syntax:  minute hour day-of-month month day-of-week
+#   "* * * * *"      => every minute
+#   "*/5 * * * *"    => every 5 minutes
+#   "0 9 * * *"      => every day at 09:00
+#   "0 9 * * 1"      => every Monday at 09:00
+# sidekiq-cron also accepts human strings like "every 1m" or "every 30s".
+
+heartbeat:
+  cron: "* * * * *"        # every minute
+  class: "HeartbeatJob"
+  queue: default
+  description: "Demo recurring job — logs a heartbeat every minute"

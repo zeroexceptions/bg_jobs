@@ -1,0 +1,68 @@
+<p><%= link_to "← All newsletters", newsletters_path %></p>
+
+<div class="list-row">
+  <h1><%= @newsletter.title %></h1>
+  <% if @newsletter.published? %>
+    <span class="badge badge-published">Published</span>
+  <% else %>
+    <span class="badge badge-draft">Draft</span>
+  <% end %>
+</div>
+
+<div class="card">
+  <% if @newsletter.content.present? %>
+    <p><%= simple_format @newsletter.content %></p>
+  <% end %>
+  <% if @newsletter.url.present? %>
+    <p class="muted">Link: <%= link_to @newsletter.url, @newsletter.url %></p>
+  <% end %>
+  <% if @newsletter.image_url.present? %>
+    <p><%= image_tag @newsletter.image_url, style: "max-width:100%;border-radius:8px;", alt: "" %></p>
+  <% end %>
+</div>
+
+<div class="card">
+  <% if @newsletter.published? %>
+    <p>
+      <strong>Published</strong>
+      <% if @newsletter.published_at %>
+        <span class="muted">on <%= @newsletter.published_at.strftime("%b %-d, %Y at %H:%M") %></span>
+      <% end %>
+    </p>
+
+    <% if @campaign %>
+      <p>
+        Campaign status:
+        <span class="badge badge-<%= @campaign.status %>"><%= @campaign.status.titleize %></span>
+      </p>
+      <div class="progress">
+        <span style="width: <%= @campaign.percentage_complete %>%;"></span>
+      </div>
+      <p class="muted">
+        <%= @campaign.processed_users.to_i %> of <%= @campaign.total_users.to_i %> processed
+        (<%= @campaign.percentage_complete %>%) —
+        <%= @campaign.news_recipients.sent.count %> sent,
+        <%= @campaign.news_recipients.failed.count %> failed
+      </p>
+      <p class="muted">Refresh to update progress.</p>
+    <% end %>
+  <% else %>
+    <p>This is a draft. Publishing will email it to <strong>all users</strong> and cannot be undone.</p>
+    <%= button_to "Publish & send to all users",
+                  publish_newsletter_path(@newsletter),
+                  method: :post,
+                  class: "btn btn-success",
+                  form: { data: { turbo_confirm: "Send this newsletter to every user? This can't be undone." } } %>
+  <% end %>
+</div>
+
+<div class="card">
+  <div class="row-actions">
+    <%= link_to "← All newsletters", newsletters_path, class: "btn btn-secondary" %>
+    <%= button_to "Delete newsletter",
+                  delete_newsletter_path(@newsletter),
+                  method: :delete,
+                  class: "btn btn-danger",
+                  form: { data: { turbo_confirm: "Delete this newsletter? This also removes its campaigns and recipient records." } } %>
+  </div>
+</div>

@@ -12,17 +12,16 @@
 puts "🌱 Seeding users..."
 
 users = [
-  { name: 'user1', username: 'user1', email: 's1287nkibr@mkzaso.com' },
-  { name: 'user2', username: 'user2', email: 'vibem19355@dropeso.com' },
-  { name: 'user3', username: 'user3', email: 'otter47197@aminating.com' },
-  { name: 'user4', username: 'user4', email: 'iyyus@2200freefonts.com' }
+  { name: 'Alice Johnson', username: 'alice', email: 'alice@example.com' },
+  { name: 'Bob Smith',     username: 'bob',   email: 'bob@example.com' },
+  { name: 'Carol Davis',   username: 'carol', email: 'carol@example.com' }
 ]
 
 users.each do |attrs|
   begin
     user = User.find_or_create_by!(email: attrs[:email]) do |u|
       u.name = attrs[:name]
-      u.username = attrs[:username] 
+      u.username = attrs[:username]
     end
     puts "✅ User '#{user.username}' (#{user.email}) created or already exists."
   rescue ActiveRecord::RecordInvalid => e
@@ -30,4 +29,4 @@ users.each do |attrs|
   end
 end
 
-puts "✅ Done seeding users!"
+puts "✅ Done seeding #{User.count} users!"

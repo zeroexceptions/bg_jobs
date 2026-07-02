@@ -9,7 +9,7 @@ default: &default
 
 development:
   <<: *default
-  database: hotel_booking
+  database: news_campaign
 
 production:
   <<: *default

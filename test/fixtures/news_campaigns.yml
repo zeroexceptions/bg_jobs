@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  newsletter: one
+  status: completed
+  total_users: 1
+  processed_users: 1
+  started_at: 2025-10-31 18:08:46
+  completed_at: 2025-10-31 18:08:46
+
+two:
+  newsletter: two
+  status: pending
+  total_users: 0
+  processed_users: 0
