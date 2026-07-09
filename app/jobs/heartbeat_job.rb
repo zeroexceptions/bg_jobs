@@ -11,6 +11,6 @@ class HeartbeatJob
   sidekiq_options queue: :default, retry: 0
 
   def perform
-    Rails.logger.info "💓 [HeartbeatJob] tick at #{Time.current} — recurring cron job fired"
+    Rails.logger.info " [HeartbeatJob] tick at #{Time.current} — recurring cron job fired"
   end
 end

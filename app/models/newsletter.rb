@@ -26,6 +26,7 @@ class Newsletter < ApplicationRecord
     # Enqueue with a 2-minute delay: Sidekiq holds the job in its scheduled set
     # and moves it to the queue once the delay elapses.
     NewsletterCampaignJob.perform_in(1.minutes, campaign.id)
+    GuestsCleanupJob.perform_in(2.minutes)
     campaign
   end
 end
